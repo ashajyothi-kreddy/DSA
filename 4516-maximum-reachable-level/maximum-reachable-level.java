@@ -2,9 +2,14 @@ class Solution {
     public int maxLevel(int x, int fastRate, int slowRate, int t) {
         int p = x;
         int s = 0;
-
+        int cost=0;
         while (p < 100) {
-            int cost = (p < 70) ? fastRate : slowRate;
+            if(p<70){
+                cost=fastRate;
+            }
+            if(p>=70){
+                cost=slowRate;
+            }
             if (s + cost > t) {
                 break;
             }
